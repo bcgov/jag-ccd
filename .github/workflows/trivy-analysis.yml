@@ -51,6 +51,7 @@ jobs:
           scan-type: image
           image-ref: docker.io/ccd/jag-ccd:${{ github.sha }}
           format: sarif
+          output: trivy-results.sarif
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL

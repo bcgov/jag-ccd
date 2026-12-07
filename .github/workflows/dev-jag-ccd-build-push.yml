@@ -1,6 +1,10 @@
 # This is the main workflow that creates a new image and push to Openshift image stream which in turn triggers the deployment
 
 name: Main - Build jag-ccd Image and Push to Artifactory for Dev Deployment
+permissions:
+  actions: read
+  contents: read
+  security-events: write
 
 # Controls when the workflow will run
 on:
@@ -102,7 +106,6 @@ jobs:
           image-ref: ${{github.event.inputs.app}}:${{env.gitsha}}
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
