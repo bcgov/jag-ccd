@@ -1535,7 +1535,14 @@
     <xsd:complexType name="SpecialCourtDetail">
         <xsd:sequence>
             <xsd:element name="ApplyToFile" type="tns:ApplyToFile2" maxOccurs="unbounded"/>
-            <xsd:element name="SpecialCourtCd" nillable="true" type="xsd:string" maxOccurs="unbounded"/>
+            <xsd:element name="SpecialCourtNeeds" type="tns:SpecialCourtNeeds" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SpecialCourtNeeds">
+        <xsd:sequence>
+            <xsd:element name="SpecialCourtType" type="xsd:string"/>
+            <xsd:element name="ActionCd" type="xsd:string"/>
         </xsd:sequence>
     </xsd:complexType>
 
