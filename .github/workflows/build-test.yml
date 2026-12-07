@@ -25,11 +25,7 @@ jobs:
         with:
           java-version: 17
 
-<<<<<<< HEAD
       - name: Checkout Repository
-=======
-      - name: Checkout File Submission Repository
->>>>>>> origin/feature/specialized-court
         uses: actions/checkout@v4
 
 
