@@ -1,7 +1,6 @@
 # This workflow is used to build & scan image using trivy vulnerability scanner and upload the results to github security tab
 
 name: Build & Vulnerability Scan using Trivy Scanner
-
 permissions:
   actions: read
   contents: read
@@ -55,9 +54,7 @@ jobs:
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
-        - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
-
+          
       #Upload results to the Github security tab.
       - name: Upload Trivy scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v3
