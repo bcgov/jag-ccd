@@ -1261,9 +1261,9 @@
                 <xsd:sequence>
                     <xsd:element name="CourtAgencyIdentifierCode" nillable="true" type="xsd:string"/>
                     <xsd:element name="CourtRoomCode" nillable="true" type="xsd:string"/>
-                    <xsd:element name="CourtProceedingDate" nillable="true" type="xsd:string"/>
-                    <xsd:element name="CreationTime" nillable="true" type="xsd:string"/>
-                    <xsd:element name="EventTime" nillable="true" type="xsd:string"/>
+                    <xsd:element name="CourtProceedingDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element name="CreationTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element name="EventTime" nillable="true" type="xsd:dateTime"/>
                     <xsd:element name="EnterUserId" nillable="true" type="xsd:string"/>
                     <xsd:element name="EventTypeCode" nillable="true" type="xsd:string"/>
                     <xsd:element name="EventLogText" nillable="true" type="xsd:string"/>
@@ -1272,18 +1272,28 @@
                     <xsd:element name="SpecialCourtDetail" nillable="true" type="tns:SpecialCourtDetail"/>
                 </xsd:sequence>
             </xsd:complexType>
+
             <xsd:complexType name="SpecialCourtDetail">
                 <xsd:sequence>
                     <xsd:element name="ApplyToFile" type="tns:ApplyToFile2" maxOccurs="unbounded"/>
-                    <xsd:element name="SpecialCourtCd" nillable="true" type="xsd:string" maxOccurs="unbounded"/>
+                    <xsd:element name="SpecialCourtNeeds" type="tns:SpecialCourtNeeds" maxOccurs="unbounded"/>
                 </xsd:sequence>
             </xsd:complexType>
+
+            <xsd:complexType name="SpecialCourtNeeds">
+                <xsd:sequence>
+                    <xsd:element name="SpecialCourtType" type="xsd:string"/>
+                    <xsd:element name="ActionCd" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
             <xsd:complexType name="ApplyToFile2">
                 <xsd:sequence>
                     <xsd:element name="AppearanceId" type="xsd:string"/>
                     <xsd:element name="FileNumber" type="xsd:string"/>
                 </xsd:sequence>
             </xsd:complexType>
+
             <xsd:complexType name="processSpecialCourtResponse">
                 <xsd:sequence>
                     <xsd:element name="status" nillable="true" type="xsd:string"/>

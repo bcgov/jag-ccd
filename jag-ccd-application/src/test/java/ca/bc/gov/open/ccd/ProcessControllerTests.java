@@ -28,6 +28,7 @@ import org.springframework.web.client.RestTemplate;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProcessControllerTests {
 
+    private static final String VALUE = "A";
     @Mock private ObjectMapper objectMapper;
     @Mock private RestTemplate restTemplate;
     @Mock private ProcessController processController;
@@ -43,33 +44,33 @@ public class ProcessControllerTests {
 
         var req = new ProcessVariation();
         var var = new VariationType();
-        var.setCourtAgencyIdentifierCode("A");
-        var.setCourtRoomCode("A");
+        var.setCourtAgencyIdentifierCode(VALUE);
+        var.setCourtRoomCode(VALUE);
         var.setCourtProceedingDate(Instant.now());
         var.setCreationTime(Instant.now());
-        var.setEnterUserId("A");
+        var.setEnterUserId(VALUE);
         var.setEventTime(Instant.now());
-        var.setEventTypeCode("A");
-        var.setEventLogText("A");
-        var.setSourceEventSeqNo("A");
-        var.setSourcePackageId("A");
+        var.setEventTypeCode(VALUE);
+        var.setEventLogText(VALUE);
+        var.setSourceEventSeqNo(VALUE);
+        var.setSourcePackageId(VALUE);
 
         var vdt = new VariationDetailType();
-        vdt.setVariationType("A");
-        vdt.setDocmId("A");
-        vdt.setDocmTypeDsc("A");
-        vdt.setVariationDetailText("A");
+        vdt.setVariationType(VALUE);
+        vdt.setDocmId(VALUE);
+        vdt.setDocmTypeDsc(VALUE);
+        vdt.setVariationDetailText(VALUE);
         var af = new ApplyToFileVariationType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
 
         vdt.getApplyToFile().add(af);
         var.getVariationDetail().add(vdt);
 
         var out = new ProcessVariationResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessVariationResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -92,33 +93,33 @@ public class ProcessControllerTests {
         var req = new ProcessSpeaker();
         var sp = new Speaker();
 
-        sp.setTerminateExistingYN("A");
+        sp.setTerminateExistingYN(VALUE);
         var app = new ApplyToFileSpeakerType();
-        app.setAppearanceId("A");
-        app.setFileNumber("A");
-        app.setFileCourtDivisionCd("A");
+        app.setAppearanceId(VALUE);
+        app.setFileNumber(VALUE);
+        app.setFileCourtDivisionCd(VALUE);
 
         sp.getApplyToFile().add(app);
 
         var sd = new SpeakerDetailsType();
-        sd.setSpeakerId("A");
-        sd.setSpeakerTypeCd("A");
-        sd.setSpeakerSeqNo("A");
-        sd.setSpeakerName("A");
-        sd.setVoirDireSeqNo("A");
-        sd.setSpeakerStatusDsc("A");
-        sd.setAttendanceMethodCd("A");
+        sd.setSpeakerId(VALUE);
+        sd.setSpeakerTypeCd(VALUE);
+        sd.setSpeakerSeqNo(VALUE);
+        sd.setSpeakerName(VALUE);
+        sd.setVoirDireSeqNo(VALUE);
+        sd.setSpeakerStatusDsc(VALUE);
+        sd.setAttendanceMethodCd(VALUE);
         var se = new SpeakerEventsType();
         se.setSpeakerEventDate(Instant.now());
-        se.setSpeakerEventTime("A");
-        se.setSpeakerEventText("A");
+        se.setSpeakerEventTime(VALUE);
+        se.setSpeakerEventText(VALUE);
 
         sd.getSpeakerEvent().add(se);
 
         req.setSpeaker(sp);
 
         var out = new ProcessSpeakerResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessSpeakerResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -140,89 +141,89 @@ public class ProcessControllerTests {
     public void processCivilResultsTest() throws JsonProcessingException {
         var req = new ProcessCivilResults();
         var cr = new CivilResultType();
-        cr.setCourtAgencyIdentifierCode("A");
-        cr.setCourtRoomCode("A");
+        cr.setCourtAgencyIdentifierCode(VALUE);
+        cr.setCourtRoomCode(VALUE);
         cr.setCourtProceedingDate(Instant.now());
-        cr.setCreationTime("A");
-        cr.setEnterUserId("A");
-        cr.setEventTime("A");
-        cr.setEventTypeCode("A");
-        cr.setEventLogText("A");
-        cr.setSourceEventSeqNo("A");
-        cr.setSourcePackageId("A");
+        cr.setCreationTime(VALUE);
+        cr.setEnterUserId(VALUE);
+        cr.setEventTime(VALUE);
+        cr.setEventTypeCode(VALUE);
+        cr.setEventLogText(VALUE);
+        cr.setSourceEventSeqNo(VALUE);
+        cr.setSourcePackageId(VALUE);
 
         var cd = new CivilResultDetailType();
-        cd.setAppearanceId("A");
-        cd.setDocumentId("A");
-        cd.setDocumentResultCd("A");
-        cd.setWarrantTypeCd("A");
-        cd.setWithNoticeImmediateCd("A");
-        cd.setWarrantPartyId("A");
-        cd.setWarrantPartyName("A");
-        cd.setWarrantReasonForArrestCd("A");
-        cd.setWarrantReasonForArrestText("A");
+        cd.setAppearanceId(VALUE);
+        cd.setDocumentId(VALUE);
+        cd.setDocumentResultCd(VALUE);
+        cd.setWarrantTypeCd(VALUE);
+        cd.setWithNoticeImmediateCd(VALUE);
+        cd.setWarrantPartyId(VALUE);
+        cd.setWarrantPartyName(VALUE);
+        cd.setWarrantReasonForArrestCd(VALUE);
+        cd.setWarrantReasonForArrestText(VALUE);
         IssueType is = new IssueType();
-        is.setConcludedYN("A");
-        is.setIssueNumber("A");
-        is.setIssueResultCd("A");
+        is.setConcludedYN(VALUE);
+        is.setIssueNumber(VALUE);
+        is.setIssueResultCd(VALUE);
 
         var ni = new NextAppearanceType();
         ni.setAppearanceDate(Instant.now());
-        ni.setAppearanceId("A");
-        ni.setAppearanceReason("A");
-        ni.setCourtAgencyIdentifier("A");
-        ni.setCourtRoom("A");
-        ni.setAppearanceTime("A");
+        ni.setAppearanceId(VALUE);
+        ni.setAppearanceReason(VALUE);
+        ni.setCourtAgencyIdentifier(VALUE);
+        ni.setCourtRoom(VALUE);
+        ni.setAppearanceTime(VALUE);
 
         var af = new ApplyToFileCivilResultType();
-        af.setAppearanceId("A");
-        af.setDocumentId("A");
-        af.setFileNumber("A");
-        af.setFileSeqNo("A");
+        af.setAppearanceId(VALUE);
+        af.setDocumentId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setFileSeqNo(VALUE);
 
         ni.getApplyToFile().add(af);
 
         PartyType pt = new PartyType();
-        pt.setPartyId("A");
-        pt.setIntepreterLanguageCd("A");
-        pt.setAttendanceMethodCd("A");
-        pt.setPhoneNumber("A");
-        pt.setInstruction("A");
+        pt.setPartyId(VALUE);
+        pt.setIntepreterLanguageCd(VALUE);
+        pt.setAttendanceMethodCd(VALUE);
+        pt.setPhoneNumber(VALUE);
+        pt.setInstruction(VALUE);
 
         ni.getParty().add(pt);
 
         var nd = new NewDocumentFiledType();
-        nd.setAppearanceId("A");
-        nd.setFilingPartyId("A");
-        nd.setFilingPartyName("A");
-        nd.setFilingPartyRole("A");
-        nd.setDocumentDescription("A");
-        nd.setDocumentResultCd("A");
-        nd.setDocumentTypeCd("A");
-        nd.setAccessLevelCd("A");
+        nd.setAppearanceId(VALUE);
+        nd.setFilingPartyId(VALUE);
+        nd.setFilingPartyName(VALUE);
+        nd.setFilingPartyRole(VALUE);
+        nd.setDocumentDescription(VALUE);
+        nd.setDocumentResultCd(VALUE);
+        nd.setDocumentTypeCd(VALUE);
+        nd.setAccessLevelCd(VALUE);
 
         var or = new OralApplicationType();
-        or.setAppearanceId("A");
-        or.setIssueDescription("A");
-        or.setIssueResultCd("A");
-        or.setRaisedByPartyId("A");
-        or.setRaisedByPartyRole("A");
-        or.setRaisedByPartyName("A");
-        or.setIssueTypeCd("A");
+        or.setAppearanceId(VALUE);
+        or.setIssueDescription(VALUE);
+        or.setIssueResultCd(VALUE);
+        or.setRaisedByPartyId(VALUE);
+        or.setRaisedByPartyRole(VALUE);
+        or.setRaisedByPartyName(VALUE);
+        or.setIssueTypeCd(VALUE);
 
         var jc = new JudgeCommentType();
-        jc.setAppearanceId("A");
-        jc.setJudgeCommentText("A");
+        jc.setAppearanceId(VALUE);
+        jc.setJudgeCommentText(VALUE);
 
         var hr = new HearingRestrictionType();
-        hr.setHearingRestrictionType("A");
-        hr.setJudgePartId("A");
+        hr.setHearingRestrictionType(VALUE);
+        hr.setJudgePartId(VALUE);
 
         var at = new ApplyToFileCivilResultType();
-        at.setAppearanceId("A");
-        at.setFileSeqNo("A");
-        at.setDocumentId("A");
-        at.setFileNumber("A");
+        at.setAppearanceId(VALUE);
+        at.setFileSeqNo(VALUE);
+        at.setDocumentId(VALUE);
+        at.setFileNumber(VALUE);
 
         hr.getApplyToFile().add(at);
 
@@ -239,7 +240,7 @@ public class ProcessControllerTests {
         req.setCivilResult(cr);
 
         var out = new ProcessCivilResultsResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessCivilResultsResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -262,41 +263,41 @@ public class ProcessControllerTests {
         var req = new ProcessAppearanceMethod();
         var one = new AppearanceMethod();
 
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var at = new AppearanceMethodDetailType();
-        at.setJuryTrialYN("A");
+        at.setJuryTrialYN(VALUE);
         var af = new ApplyToFileAppearanceMethodType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
         at.getApplyToFileAppearanceMethod().add(af);
         var pa = new PartyAppearanceMethodType();
-        pa.setPartyName("A");
-        pa.setPartyRole("A");
-        pa.setPartyId("A");
-        pa.setPartyAppearanceMethod("A");
-        pa.setActionCd("A");
-        pa.setAttendingPartyType("A");
-        pa.setRemoteAttendanceYN("A");
-        pa.setRemoteAttendanceYN("A");
-        pa.setRemoteAgencyIdentifierId("A");
-        pa.setRemoteCourtRoomAgencyIdentifierId("A");
-        pa.setRemoteCourtRoomCd("A");
+        pa.setPartyName(VALUE);
+        pa.setPartyRole(VALUE);
+        pa.setPartyId(VALUE);
+        pa.setPartyAppearanceMethod(VALUE);
+        pa.setActionCd(VALUE);
+        pa.setAttendingPartyType(VALUE);
+        pa.setRemoteAttendanceYN(VALUE);
+        pa.setRemoteAttendanceYN(VALUE);
+        pa.setRemoteAgencyIdentifierId(VALUE);
+        pa.setRemoteCourtRoomAgencyIdentifierId(VALUE);
+        pa.setRemoteCourtRoomCd(VALUE);
         at.getPartyAppearanceMethod().add(pa);
         one.getAppearanceMethodDetail().add(at);
 
         req.setAppearanceMethod(one);
 
         var out = new ProcessAppearanceMethodResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessAppearanceMethodResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -319,34 +320,34 @@ public class ProcessControllerTests {
         var req = new ProcessPlea();
         var one = new Plea();
 
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var pd = new PleaDetails();
-        pd.setActionCd("A");
-        pd.setPleaCd("A");
-        pd.setSectionOtherStatuteId("A");
-        pd.setSectionOther("A");
-        pd.setJudgeStrikePleaYN("A");
+        pd.setActionCd(VALUE);
+        pd.setPleaCd(VALUE);
+        pd.setSectionOtherStatuteId(VALUE);
+        pd.setSectionOther(VALUE);
+        pd.setJudgeStrikePleaYN(VALUE);
         var ap = new ApplyToFilePleaType();
-        ap.setAppearanceId("A");
-        ap.setCountId("A");
-        ap.setFileNumber("A");
-        ap.setCountNumber("A");
+        ap.setAppearanceId(VALUE);
+        ap.setCountId(VALUE);
+        ap.setFileNumber(VALUE);
+        ap.setCountNumber(VALUE);
 
         pd.getApplyToFile().add(ap);
         one.getPleaDetail().add(pd);
         req.setPlea(one);
 
         var out = new ProcessPleaResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessPleaResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -368,30 +369,30 @@ public class ProcessControllerTests {
     public void processElectionTest() throws JsonProcessingException {
         var req = new ProcessElection();
         var one = new Election();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var ed = new ElectionDetailType();
-        ed.setElection("A");
-        ed.setCrownProceed("A");
+        ed.setElection(VALUE);
+        ed.setCrownProceed(VALUE);
         var ad = new ApplyToFileElectionType();
-        ad.setAppearanceId("A");
-        ad.setFileNumber("A");
-        ad.setCountId("A");
-        ad.setCountNumber("A");
+        ad.setAppearanceId(VALUE);
+        ad.setFileNumber(VALUE);
+        ad.setCountId(VALUE);
+        ad.setCountNumber(VALUE);
         ed.getApplyToFileElection().add(ad);
         one.getElectionDetails().add(ed);
 
         req.setElection(one);
         var out = new ProcessElectionResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessElectionResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -413,46 +414,46 @@ public class ProcessControllerTests {
     public void processBailTest() throws JsonProcessingException {
         var req = new ProcessBail();
         var one = new BailDoc();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var bt = new BailDetailType();
-        bt.setBailOrderedTypeCd("A");
-        bt.setResponsiblePersonName("A");
-        bt.setRecogTypeCd("A");
-        bt.setRecogAmount("A");
-        bt.setRecogDeposit("A");
-        bt.getAlternateBailText().add("A");
-        bt.setBdpcYN("A");
-        bt.setDetainedUnderSec524YN("A");
-        bt.setSuretyQty("A");
-        bt.setMoreSuretiesAllowedYn("A");
+        bt.setBailOrderedTypeCd(VALUE);
+        bt.setResponsiblePersonName(VALUE);
+        bt.setRecogTypeCd(VALUE);
+        bt.setRecogAmount(VALUE);
+        bt.setRecogDeposit(VALUE);
+        bt.getAlternateBailText().add(VALUE);
+        bt.setBdpcYN(VALUE);
+        bt.setDetainedUnderSec524YN(VALUE);
+        bt.setSuretyQty(VALUE);
+        bt.setMoreSuretiesAllowedYn(VALUE);
         var st = new SuretyType();
-        st.setRecogSurety("A");
-        st.setRecogNamedSurety("A");
-        st.setSuretyAddress("A");
-        st.setSuretyDeclaration("A");
-        st.setSuretyDeposit("A");
+        st.setRecogSurety(VALUE);
+        st.setRecogNamedSurety(VALUE);
+        st.setSuretyAddress(VALUE);
+        st.setSuretyDeclaration(VALUE);
+        st.setSuretyDeposit(VALUE);
         bt.getSurety().add(st);
         var af = new ApplyToFileBailType();
-        af.setAppearanceId("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
+        af.setFileNumber(VALUE);
         bt.getApplyToFile().add(af);
 
         one.getBailDetail().add(bt);
         req.setBailDocInput(one);
 
         var out = new ProcessBailResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessBailResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -474,65 +475,65 @@ public class ProcessControllerTests {
     public void processCriminalResultTest() throws JsonProcessingException {
         var req = new ProcessCriminalResult();
         var one = new CriminalResult();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
-        one.setCreationTime("A");
-        one.setEnterUserId("A");
-        one.setEventTime("A");
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setCreationTime(VALUE);
+        one.setEnterUserId(VALUE);
+        one.setEventTime(VALUE);
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var cd = new CriminalResultsDetail();
-        cd.setAppearanceResult("A");
-        cd.setJudgeSeizedName("A");
-        cd.setJudgeSeizedPartId("A");
-        cd.setJudgeDisqualifiedPartId("A");
-        cd.setJudgeDisqualifiedName("A");
-        cd.setTrialProceededYN("A");
+        cd.setAppearanceResult(VALUE);
+        cd.setJudgeSeizedName(VALUE);
+        cd.setJudgeSeizedPartId(VALUE);
+        cd.setJudgeDisqualifiedPartId(VALUE);
+        cd.setJudgeDisqualifiedName(VALUE);
+        cd.setTrialProceededYN(VALUE);
         var af = new ApplyToFileCRType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
 
         var nc = new NextAppearanceCRType();
         nc.setAppearanceDate(Instant.now());
-        nc.setAppearanceTime("A");
-        nc.setAppearanceReason("A");
-        nc.setCourtAgencyIdentifier("A");
-        nc.setCourtRoom("A");
-        nc.setInterpreter("A");
-        nc.setInterpreterForAllAppr("A");
-        nc.setLanguage("A");
-        nc.setAppearanceId("A");
-        nc.setNotifySchedulerOnlyYN("A");
+        nc.setAppearanceTime(VALUE);
+        nc.setAppearanceReason(VALUE);
+        nc.setCourtAgencyIdentifier(VALUE);
+        nc.setCourtRoom(VALUE);
+        nc.setInterpreter(VALUE);
+        nc.setInterpreterForAllAppr(VALUE);
+        nc.setLanguage(VALUE);
+        nc.setAppearanceId(VALUE);
+        nc.setNotifySchedulerOnlyYN(VALUE);
 
         var nct = new NextAppearanceMethodCRType();
-        nct.setPartyName("A");
-        nct.setPartyRole("A");
-        nct.setAppearanceMethodCd("A");
-        nct.setPhoneNumber("A");
-        nct.setInstruction("A");
+        nct.setPartyName(VALUE);
+        nct.setPartyRole(VALUE);
+        nct.setAppearanceMethodCd(VALUE);
+        nct.setPhoneNumber(VALUE);
+        nct.setInstruction(VALUE);
 
         nc.getNextAppMethod().add(nct);
         cd.getApplyToFile().add(af);
 
         var gd = new GenerateDocumentCRType();
-        gd.setFormTypeCd("A");
+        gd.setFormTypeCd(VALUE);
         gd.setNextAppearanceDate(Instant.now());
-        gd.setRegistryToCreateYN("A");
-        gd.setReferralTo("A");
-        gd.setReferralReason("A");
-        gd.setReferralComment("A");
+        gd.setRegistryToCreateYN(VALUE);
+        gd.setReferralTo(VALUE);
+        gd.setReferralReason(VALUE);
+        gd.setReferralComment(VALUE);
 
         cd.getGenerateDocument().add(gd);
         one.getCriminalResultsDetail().add(cd);
         req.setCriminalResult(one);
 
         var out = new ProcessCriminalResultResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessCriminalResultResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -554,31 +555,31 @@ public class ProcessControllerTests {
     public void processAgeNoticeTest() throws JsonProcessingException {
         var req = new ProcessAgeNotice();
         var one = new AgeNotice();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var an = new AgeNoticeDetailType();
         var af = new ApplyToFileTypeAgeNotice();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
 
         one.getAgeNoticeDetail().add(an);
 
         var ag = new AgeNoticeEventType();
-        ag.setEventType("A");
-        ag.setDetailText("A");
-        ag.setDOB("A");
-        ag.setRelationship("A");
-        ag.setProvenBy("A");
-        ag.setNoticeTo("A");
+        ag.setEventType(VALUE);
+        ag.setDetailText(VALUE);
+        ag.setDOB(VALUE);
+        ag.setRelationship(VALUE);
+        ag.setProvenBy(VALUE);
+        ag.setNoticeTo(VALUE);
 
         an.getAgeNoticeEvent().add(ag);
         an.getApplyToFileAgeNotice().add(af);
@@ -586,7 +587,7 @@ public class ProcessControllerTests {
         req.setAgeNotice(one);
 
         var out = new ProcessAgeNoticeResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessAgeNoticeResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -608,34 +609,34 @@ public class ProcessControllerTests {
     public void processMatterCallTest() throws JsonProcessingException {
         var req = new ProcessMatterCall();
         var one = new MatterCall();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var mc = new MatterCallDetails();
-        mc.setActionCd("A");
-        mc.setPreviousSourceEventSeqNo("A");
+        mc.setActionCd(VALUE);
+        mc.setPreviousSourceEventSeqNo(VALUE);
         var cf = new CalledFile();
-        cf.setAppearanceId("A");
-        cf.setMdocJustinNo("A");
-        cf.setPartId("A");
-        cf.setProfSeqNo("A");
-        cf.setCivilPhysicalFileId("A");
-        cf.setFileNumber("A");
-        cf.setFileCourtDivisionCd("A");
+        cf.setAppearanceId(VALUE);
+        cf.setMdocJustinNo(VALUE);
+        cf.setPartId(VALUE);
+        cf.setProfSeqNo(VALUE);
+        cf.setCivilPhysicalFileId(VALUE);
+        cf.setFileNumber(VALUE);
+        cf.setFileCourtDivisionCd(VALUE);
         mc.getCalledFile().add(cf);
         one.getMatterCallDetails().add(mc);
 
         req.setMatterCall(one);
 
         var out = new ProcessMatterCallResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessMatterCallResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -657,55 +658,55 @@ public class ProcessControllerTests {
     public void processSentenceTest() throws JsonProcessingException {
         var req = new ProcessSentence();
         var one = new Sentence();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
         var sd = new SentencetDetailType();
 
         one.getSentencetDetail().add(sd);
         var af = new SentenceApplyToFileType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
 
         var mt = new MonetaryTermType();
-        mt.setSentenceTypeCd("A");
-        mt.setAmount("A");
-        mt.setVictimSurchargeTypeCd("A");
+        mt.setSentenceTypeCd(VALUE);
+        mt.setAmount(VALUE);
+        mt.setVictimSurchargeTypeCd(VALUE);
         mt.setDueDate(Instant.now());
-        mt.setPaymentScheduleText("A");
-        mt.setJailYN("A");
-        mt.setSameAsFineYN("A");
-        mt.setName("A");
-        mt.setSuretyText("A");
+        mt.setPaymentScheduleText(VALUE);
+        mt.setJailYN(VALUE);
+        mt.setSameAsFineYN(VALUE);
+        mt.setName(VALUE);
+        mt.setSuretyText(VALUE);
 
         var dt = new DurationType();
-        dt.setDurationLength("A");
-        dt.setDurationUnitCd("A");
+        dt.setDurationLength(VALUE);
+        dt.setDurationUnitCd(VALUE);
         mt.getDuration().add(dt);
 
         var nt = new NonMonetaryTermType();
-        nt.setSentenceTypeCd("A");
-        nt.setTimeServedYN("A");
-        nt.setIntermittentYN("A");
-        nt.setConcurrentText("A");
-        nt.setConsecutiveText("A");
-        nt.setTermText("A");
-        nt.setSectionText("A");
+        nt.setSentenceTypeCd(VALUE);
+        nt.setTimeServedYN(VALUE);
+        nt.setIntermittentYN(VALUE);
+        nt.setConcurrentText(VALUE);
+        nt.setConsecutiveText(VALUE);
+        nt.setTermText(VALUE);
+        nt.setSectionText(VALUE);
         nt.setReportingDate(Instant.now());
         nt.setReportingTime(Instant.now());
-        nt.setReportingLocationText("A");
+        nt.setReportingLocationText(VALUE);
 
         var tt = new TermType();
-        tt.setTermTypeCd("A");
+        tt.setTermTypeCd(VALUE);
         tt.getDuration().add(dt);
         nt.getTerm().add(tt);
 
@@ -716,7 +717,7 @@ public class ProcessControllerTests {
         req.setSentence(one);
 
         var out = new ProcessSentenceResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessSentenceResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -739,29 +740,29 @@ public class ProcessControllerTests {
         var req = new ProcessBan();
         var one = new Ban();
 
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var bt = new BanDetailType();
         var af = new ApplyToFileBanType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
 
         var bi = new BanInfoType();
-        bi.setBanStatusCd("A");
-        bi.setBanStatusCd("A");
-        bi.setBanStatusComment("A");
-        bi.setBanStatusDate("A");
-        bi.setBanStatuteId("A");
-        bi.setBanTypeCd("A");
+        bi.setBanStatusCd(VALUE);
+        bi.setBanStatusCd(VALUE);
+        bi.setBanStatusComment(VALUE);
+        bi.setBanStatusDate(VALUE);
+        bi.setBanStatuteId(VALUE);
+        bi.setBanTypeCd(VALUE);
 
 
         bt.getBanInfo().add(bi);
@@ -770,7 +771,7 @@ public class ProcessControllerTests {
         req.setBan(one);
 
         var out = new ProcessBanResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessBanResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -793,26 +794,26 @@ public class ProcessControllerTests {
         var req = new ProcessNote();
         var one = new NoteType();
 
-        one.setSourcePackageId("A");
-        one.setEnterUserId("A");
+        one.setSourcePackageId(VALUE);
+        one.setEnterUserId(VALUE);
 
         var af = new ApplyToFileType();
 
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setFileCourtDivisionCd("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setFileCourtDivisionCd(VALUE);
         one.getApplyToFile().add(af);
 
         var nd = new NoteDetailType();
-        nd.setNoteText("A");
-        nd.setNoteSeqNo("A");
-        nd.setNoteTypeCd("A");
+        nd.setNoteText(VALUE);
+        nd.setNoteSeqNo(VALUE);
+        nd.setNoteTypeCd(VALUE);
 
         one.getNoteDetail().add(nd);
         req.setNote(one);
 
         var out = new ProcessNoteResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessNoteResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -835,33 +836,33 @@ public class ProcessControllerTests {
         var req = new ProcessArraignment();
         var one = new Arraignment();
 
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var ad = new ArraignmentDetailType();
         var af = new ApplyToFileArraignmentType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
         ad.getApplyToFileArraignment().add(af);
 
         var ae = new ArraignmentEventType();
-        ae.setEventType("A");
-        ae.setDetailText("A");
+        ae.setEventType(VALUE);
+        ae.setDetailText(VALUE);
 
         ad.getArraignmentEvent().add(ae);
         one.getArraignmentDetail().add(ad);
         req.setArraignment(one);
 
         var out = new ProcessArraignmentResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessArraignmentResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -885,33 +886,33 @@ public class ProcessControllerTests {
         var req = new ProcessEndorsement();
         var one = new Endorsement();
 
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var ad = new EndorsementDetailType();
         var af = new ApplyToFileEndorsementType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
         ad.getApplyToFileEndorsement().add(af);
 
         var ae = new EndorsementEventType();
-        ae.setEventType("A");
-        ae.setDetailText("A");
+        ae.setEventType(VALUE);
+        ae.setDetailText(VALUE);
 
         ad.getEndorsementEvent().add(ae);
         one.getEndorsementDetail().add(ad);
         req.setEndorsement(one);
 
         var out = new ProcessEndorsementResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessEndorsementResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -934,29 +935,29 @@ public class ProcessControllerTests {
     public void processMoveTest() throws JsonProcessingException {
         var req = new ProcessMove();
         var one = new Move();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
         var md = new MoveDetailType();
-        md.setCourtAgencyIdentifier("A");
-        md.setCourtRoom("A");
+        md.setCourtAgencyIdentifier(VALUE);
+        md.setCourtRoom(VALUE);
 
         var af = new ApplyToFileMoveType();
-        af.setAppearanceId("A");
-        af.setFileCourtDivisionCd("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileCourtDivisionCd(VALUE);
+        af.setFileNumber(VALUE);
         md.getApplyToFileMove().add(af);
         one.getMoveDetail().add(md);
         req.setMove(one);
 
         var out = new ProcessMoveResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessMoveResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -978,34 +979,34 @@ public class ProcessControllerTests {
     public void processFindingTest() throws JsonProcessingException {
         var req = new ProcessFinding();
         var one = new Finding();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var fd = new FindingDetailType();
-        fd.setFinding("A");
-        fd.setSectionOtherStatuteId("A");
-        fd.setSectionOther("A");
+        fd.setFinding(VALUE);
+        fd.setSectionOtherStatuteId(VALUE);
+        fd.setSectionOther(VALUE);
 
         one.getFindingDetails().add(fd);
 
         var af = new ApplyToFileFindingType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
 
         fd.getApplyToFileFinding().add(af);
 
         var out = new ProcessFindingResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessFindingResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1027,25 +1028,25 @@ public class ProcessControllerTests {
     public void processGenericResultTest() throws JsonProcessingException {
         var req = new ProcessGenericResult();
         var one = new GenericResult();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var rd = new ResultDetail();
-        rd.setEventSubType("A");
-        rd.setEventValue("A");
+        rd.setEventSubType(VALUE);
+        rd.setEventValue(VALUE);
         var af = new ApplyToFileGenericResults();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setCountId("A");
-        af.setCountNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setCountId(VALUE);
+        af.setCountNumber(VALUE);
 
         rd.getApplyToFileGenericResults().add(af);
 
@@ -1054,7 +1055,7 @@ public class ProcessControllerTests {
         req.setGenericResult(one);
 
         var out = new ProcessGenericResultResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessGenericResultResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1076,42 +1077,42 @@ public class ProcessControllerTests {
     public void processCivilAppearanceMethodTest() throws JsonProcessingException {
         var req = new ProcessCivilAppearanceMethod();
         var one = new CivilAppearanceMethod();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var cd = new CivilAppearanceMethodDetailType();
-        cd.setJuryTrialYN("A");
+        cd.setJuryTrialYN(VALUE);
         var af = new ApplyToFileCivilAppMethodType();
-        af.setFileNumber("A");
-        af.setAppearanceId("A");
+        af.setFileNumber(VALUE);
+        af.setAppearanceId(VALUE);
 
         cd.getApplyToFile().add(af);
 
         var cm = new CivilPartyAppearanceMethodType();
-        cm.setPartyName("A");
-        cm.setPartyRole("A");
-        cm.setPartyId("A");
-        cm.setPartyTypeCd("A");
-        cm.setPartyAppearanceMethod("A");
+        cm.setPartyName(VALUE);
+        cm.setPartyRole(VALUE);
+        cm.setPartyId(VALUE);
+        cm.setPartyTypeCd(VALUE);
+        cm.setPartyAppearanceMethod(VALUE);
 
         var ct = new CounselType();
-        ct.setCounselFullName("A");
-        ct.setPartyId("A");
-        ct.setAttendanceMethodCd("A");
+        ct.setCounselFullName(VALUE);
+        ct.setPartyId(VALUE);
+        ct.setAttendanceMethodCd(VALUE);
         cm.getCounsel().add(ct);
 
         var rt = new RepresentativeType();
-        rt.setRepresentativeFullName("A");
-        rt.setAttendanceMethodCd("A");
-        rt.setPartyId("A");
+        rt.setRepresentativeFullName(VALUE);
+        rt.setAttendanceMethodCd(VALUE);
+        rt.setPartyId(VALUE);
 
         cm.getRepresentative().add(rt);
 
@@ -1121,7 +1122,7 @@ public class ProcessControllerTests {
         req.setCivilAppearanceMethod(one);
 
         var out = new ProcessCivilAppearanceMethodResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessCivilAppearanceMethodResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1143,39 +1144,39 @@ public class ProcessControllerTests {
     public void processOrderTest() throws JsonProcessingException {
         var req = new ProcessOrder();
         var one = new OrderType();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var od = new OrderDetailType();
         var af = new ApplyToFileOrderType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
         od.getApplyToFile().add(af);
 
         var oe = new OrderEventType();
-        oe.setOrderDetailText("A");
+        oe.setOrderDetailText(VALUE);
         oe.setDueDate(Instant.now());
-        oe.setDisclosureAuthorizedTo("A");
-        oe.setOrderUnderSection("A");
-        oe.setPurposeOfReport("A");
-        oe.setCustody("A");
+        oe.setDisclosureAuthorizedTo(VALUE);
+        oe.setOrderUnderSection(VALUE);
+        oe.setPurposeOfReport(VALUE);
+        oe.setCustody(VALUE);
         var oct = new OrderTypeCdType();
-        oct.setOrderTypeCd("A");
+        oct.setOrderTypeCd(VALUE);
         oe.getOrderTypeCds().add(oct);
 
         one.getOrderDetail().add(od);
         req.setOrder(one);
 
         var out = new ProcessOrderResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessOrderResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1197,52 +1198,52 @@ public class ProcessControllerTests {
     public void processCivilOrderResultTest() throws JsonProcessingException {
         var req = new ProcessCivilOrderResult();
         var one = new CivilOrderType();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var co = new CivilOrderDetailType();
-        co.setOrderTypeCd("A");
-        co.setAdjudicatorPartId("A");
+        co.setOrderTypeCd(VALUE);
+        co.setAdjudicatorPartId(VALUE);
         co.setEnteredDate(Instant.now());
         co.setExpiryDate(Instant.now());
-        co.setRegistryToDraftYN("A");
-        co.setNoticeRequiredYN("A");
-        co.setFinalYN("A");
-        co.setInterimYN("A");
-        co.setByConsentYN("A");
-        co.setExParteYN("A");
-        co.setSealedYN("A");
-        co.setBanYN("A");
-        co.setFirearmYN("A");
-        co.setVaryDocumentId("A");
-        co.setCancelDocumentId("A");
+        co.setRegistryToDraftYN(VALUE);
+        co.setNoticeRequiredYN(VALUE);
+        co.setFinalYN(VALUE);
+        co.setInterimYN(VALUE);
+        co.setByConsentYN(VALUE);
+        co.setExParteYN(VALUE);
+        co.setSealedYN(VALUE);
+        co.setBanYN(VALUE);
+        co.setFirearmYN(VALUE);
+        co.setVaryDocumentId(VALUE);
+        co.setCancelDocumentId(VALUE);
 
         var af = new ApplyToFileCivilOrderType();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
-        af.setDocumentId("A");
-        af.setFileSeqNo("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
+        af.setDocumentId(VALUE);
+        af.setFileSeqNo(VALUE);
         co.getApplyToFile().add(af);
 
         var ot = new OrderTermType();
-        ot.setOrderTermSeqNo("A");
+        ot.setOrderTermSeqNo(VALUE);
         ot.setOrderTermEventTime(Instant.now());
-        ot.setOrderTermText("A");
-        ot.setOrderTermLogNoteText("A");
+        ot.setOrderTermText(VALUE);
+        ot.setOrderTermLogNoteText(VALUE);
         co.getOrderTerm().add(ot);
 
         var op = new CivilOrderPartyType();
-        op.setOrderRoleCd("A");
-        op.setPartyFullName("A");
-        op.setPartyId("A");
+        op.setOrderRoleCd(VALUE);
+        op.setPartyFullName(VALUE);
+        op.setPartyId(VALUE);
         op.setBirthDate(Instant.now());
         co.getParty().add(op);
 
@@ -1257,13 +1258,13 @@ public class ProcessControllerTests {
         one.getAdminOrderDetail().add(ao);
 
         var jc = new JudgeCommentType2();
-        jc.setAppearanceId("A");
-        jc.setJudgeCommentText("A");
+        jc.setAppearanceId(VALUE);
+        jc.setJudgeCommentText(VALUE);
 
         one.getJudgeComment().add(jc);
 
         var out = new ProcessCivilOrderResultResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessCivilOrderResultResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1286,33 +1287,33 @@ public class ProcessControllerTests {
         var req = new ProcessExhibit();
 
         var one = new Exhibit();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var ed = new ExhibitDetail();
 
-        ed.setExhibitCardNo("A");
-        ed.setExhibitType("A");
+        ed.setExhibitCardNo(VALUE);
+        ed.setExhibitType(VALUE);
 
         var af = new ApplyToFile();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
 
         ed.getApplyToFile().add(af);
 
         var ei = new ExhibitItem();
-        ei.setExhibitNo("A");
-        ei.setSubmittedBy("A");
-        ei.setExhibitDescription("A");
-        ei.setOwnedBy("A");
+        ei.setExhibitNo(VALUE);
+        ei.setSubmittedBy(VALUE);
+        ei.setExhibitDescription(VALUE);
+        ei.setOwnedBy(VALUE);
 
         ed.getExhibitItem().add(ei);
         one.getExhibitDetail().add(ed);
@@ -1320,7 +1321,7 @@ public class ProcessControllerTests {
         req.setExhibitRequest(one);
 
         var out = new ProcessExhibitResponse();
-        out.setXMLMessageID("A");
+        out.setXMLMessageID(VALUE);
 
         ResponseEntity<ProcessExhibitResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
@@ -1342,29 +1343,33 @@ public class ProcessControllerTests {
     public void processSpecialCourtTest() throws JsonProcessingException {
         var req = new ProcessSpecialCourt();
         var one = new SpecialCourt();
-        one.setCourtAgencyIdentifierCode("A");
-        one.setCourtRoomCode("A");
+        one.setCourtAgencyIdentifierCode(VALUE);
+        one.setCourtRoomCode(VALUE);
         one.setCourtProceedingDate(Instant.now());
         one.setCreationTime(Instant.now());
-        one.setEnterUserId("A");
+        one.setEnterUserId(VALUE);
         one.setEventTime(Instant.now());
-        one.setEventTypeCode("A");
-        one.setEventLogText("A");
-        one.setSourceEventSeqNo("A");
-        one.setSourcePackageId("A");
+        one.setEventTypeCode(VALUE);
+        one.setEventLogText(VALUE);
+        one.setSourceEventSeqNo(VALUE);
+        one.setSourcePackageId(VALUE);
 
         var sp = new SpecialCourtDetail();
 
         var af = new ApplyToFile2();
-        af.setAppearanceId("A");
-        af.setFileNumber("A");
+        af.setAppearanceId(VALUE);
+        af.setFileNumber(VALUE);
 
         sp.getApplyToFile().add(af);
 
-        sp.getSpecialCourtCd().add("A");
+        SpecialCourtNeeds specialCourtNeeds = new SpecialCourtNeeds();
+        specialCourtNeeds.setActionCd(VALUE);
+        specialCourtNeeds.setSpecialCourtType(VALUE);
+        sp.getSpecialCourtNeeds().add(specialCourtNeeds);
+        
         req.setSpecialCourt(one);
         var out = new ProcessSpecialCourtResponse();
-        out.setStatus("A");
+        out.setStatus(VALUE);
 
         ResponseEntity<ProcessSpecialCourtResponse> responseEntity =
                 new ResponseEntity<>(out, HttpStatus.OK);
