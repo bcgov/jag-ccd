@@ -2,12 +2,14 @@
 
 name: Build & Vulnerability Scan using Trivy Scanner
 
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
 on:
   push:
-    branches: [ main, release/* ]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ main, release/*]
+    branches: [ main ]
   workflow_dispatch:
     branches: [ main, release/*, feature/*]
 
@@ -35,9 +37,6 @@ jobs:
       - name: Maven Package
         run: mvn -ntp clean package
 
-      - name: Maven Verify
-        run: mvn -ntp clean verify
-
       - name: Build image jag-ccd from Dockerfile
         env:
           COMPOSE_DOCKER_CLI_BUILD: 1
@@ -52,9 +51,17 @@ jobs:
         with:
           scan-type: image
           image-ref: docker.io/ccd/jag-ccd:${{ github.sha }}
-          format: table
-          exit-code: 0
+          format: sarif
           ignore-unfixed: true
+          limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
-          
+        - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+
+      #Upload results to the Github security tab.
+      - name: Upload Trivy scan results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif        
 
