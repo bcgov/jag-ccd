@@ -1019,7 +1019,7 @@ public class ProcessController {
         var inner =
                 process.getSpecialCourt() != null ? process.getSpecialCourt() : new SpecialCourt();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "crminal/specialcourt");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/specialcourt");
 
         HttpEntity<SpecialCourt> payload = new HttpEntity<>(inner, new HttpHeaders());
 
