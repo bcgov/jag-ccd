@@ -64,7 +64,7 @@ public class ReportController {
                         : new Rop();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(ordsHost + "ropreport")
+                UriComponentsBuilder.fromUriString(ordsHost + "ropreport")
                         .queryParam("param1", inner.getParam1())
                         .queryParam("param2", inner.getParam2())
                         .queryParam("formCd", inner.getFormCd());

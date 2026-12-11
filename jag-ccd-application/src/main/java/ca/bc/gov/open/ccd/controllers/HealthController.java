@@ -42,7 +42,7 @@ public class HealthController {
     @ResponsePayload
     public GetHealthResponse getHealth(@RequestPayload GetHealth empty)
             throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "health");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "health");
 
         try {
             HttpEntity<GetHealthResponse> resp =
@@ -70,7 +70,7 @@ public class HealthController {
     @PayloadRoot(namespace = PROCESS_NAMESPACE, localPart = "getPing")
     @ResponsePayload
     public GetPingResponse getPing(@RequestPayload GetPing empty) throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "ping");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "ping");
         try {
             HttpEntity<GetPingResponse> resp =
                     restTemplate.exchange(
