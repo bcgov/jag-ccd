@@ -43,7 +43,7 @@ public class DevUtilsController {
             @RequestPayload ClearAppearanceResults clrResults) throws JsonProcessingException {
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/clear-appr-results");
+                UriComponentsBuilder.fromUriString(host + "criminal/clear-appr-results");
 
         var inner =
                 clrResults.getClrResults() != null ? clrResults.getClrResults() : new ClrResults();
@@ -80,7 +80,7 @@ public class DevUtilsController {
             throws JsonProcessingException {
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "common/courtlist/recreate");
+                UriComponentsBuilder.fromUriString(host + "common/courtlist/recreate");
 
         var inner =
                 crtList.getRecreateCourtListDoc() != null

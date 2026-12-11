@@ -59,7 +59,7 @@ public class DocumentController {
 
         // request getDocument to get url
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "common/document")
+                UriComponentsBuilder.fromUriString(host + "common/document")
                         .queryParam(
                                 "documentId",
                                 URLEncoder.encode(inner.getDocumentId(), StandardCharsets.UTF_8))

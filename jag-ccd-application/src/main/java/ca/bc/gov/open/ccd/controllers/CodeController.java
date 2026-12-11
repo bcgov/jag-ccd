@@ -76,7 +76,7 @@ public class CodeController {
                     "SOAP-ENV", "http://schemas.xmlsoap.org/soap/envelope/");
         }
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "codevalues")
+                UriComponentsBuilder.fromUriString(host + "codevalues")
                         .queryParam(
                                 "lastRetrievedDate",
                                 InstantSerializer.convert(getCodeValues.getLastRetrievedDate()));

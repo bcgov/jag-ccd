@@ -74,7 +74,7 @@ public class AgencyController {
             respheader.addNamespaceDeclaration(
                     "SOAP-ENV", "http://schemas.xmlsoap.org/soap/envelope/");
         }
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "agencyemail");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "agencyemail");
         if (getAgencyEmails.getAgenId() != null && !getAgencyEmails.getAgenId().isEmpty()) {
             builder.queryParam(
                     "agenId",

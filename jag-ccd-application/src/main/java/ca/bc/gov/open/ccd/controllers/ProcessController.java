@@ -48,7 +48,7 @@ public class ProcessController {
         var inner = process.getVariation() != null ? process.getVariation() : new VariationType();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/variation");
+                UriComponentsBuilder.fromUriString(host + "criminal/variation");
 
         int i = 0;
         for (var detail : inner.getVariationDetail()) {
@@ -94,7 +94,7 @@ public class ProcessController {
             detail.setSpeakerDetailId(Integer.toString(i++));
         }
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/speaker");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/speaker");
 
         HttpEntity<Speaker> payload = new HttpEntity<>(inner, new HttpHeaders());
 
@@ -130,7 +130,7 @@ public class ProcessController {
         var inner =
                 process.getCivilResult() != null ? process.getCivilResult() : new CivilResultType();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "civil/results");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "civil/results");
 
         int i = 0;
         for (var details : inner.getCivilResultDetail()) {
@@ -185,7 +185,7 @@ public class ProcessController {
                         : new AppearanceMethod();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/appearance-method");
+                UriComponentsBuilder.fromUriString(host + "criminal/appearance-method");
 
         int i = 0;
         for (AppearanceMethodDetailType detail : inner.getAppearanceMethodDetail()) {
@@ -227,7 +227,7 @@ public class ProcessController {
 
         var inner = process.getPlea() != null ? process.getPlea() : new Plea();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/plea");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/plea");
 
         int i = 0;
         for (var detail : inner.getPleaDetail()) {
@@ -268,7 +268,7 @@ public class ProcessController {
 
         var inner = process.getElection() != null ? process.getElection() : new Election();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/election");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/election");
 
         int i = 0;
         for (var detail : inner.getElectionDetails()) {
@@ -309,7 +309,7 @@ public class ProcessController {
 
         var inner = process.getBailDocInput() != null ? process.getBailDocInput() : new BailDoc();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/bail");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/bail");
 
         int i = 0;
         for (var detail : inner.getBailDetail()) {
@@ -353,7 +353,7 @@ public class ProcessController {
                         ? process.getCriminalResult()
                         : new CriminalResult();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/results");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/results");
 
         int i = 0;
         for (CriminalResultsDetail detail : inner.getCriminalResultsDetail()) {
@@ -399,7 +399,7 @@ public class ProcessController {
         var inner = process.getAgeNotice() != null ? process.getAgeNotice() : new AgeNotice();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/age-notice");
+                UriComponentsBuilder.fromUriString(host + "criminal/age-notice");
 
         int i = 0;
         for (var detail : inner.getAgeNoticeDetail()) {
@@ -441,7 +441,7 @@ public class ProcessController {
         var inner = process.getMatterCall() != null ? process.getMatterCall() : new MatterCall();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/mattercall");
+                UriComponentsBuilder.fromUriString(host + "criminal/mattercall");
 
         int i = 0;
         for (var detail : inner.getMatterCallDetails()) {
@@ -482,7 +482,7 @@ public class ProcessController {
 
         var inner = process.getSentence() != null ? process.getSentence() : new Sentence();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/sentence");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/sentence");
 
         int i = 0;
         for (var detail : inner.getSentencetDetail()) {
@@ -535,7 +535,7 @@ public class ProcessController {
 
         var inner = process.getBan() != null ? process.getBan() : new Ban();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/ban");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/ban");
 
         int i = 0;
         for (var detail : inner.getBanDetail()) {
@@ -576,7 +576,7 @@ public class ProcessController {
 
         var inner = process.getNote() != null ? process.getNote() : new NoteType();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/note");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/note");
 
         HttpEntity<NoteType> payload = new HttpEntity<>(inner, new HttpHeaders());
 
@@ -613,7 +613,7 @@ public class ProcessController {
         var inner = process.getArraignment() != null ? process.getArraignment() : new Arraignment();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "criminal/arraignment");
+                UriComponentsBuilder.fromUriString(host + "criminal/arraignment");
 
         int i = 0;
         for (var detail : inner.getArraignmentDetail()) {
@@ -705,7 +705,7 @@ public class ProcessController {
 
         var inner = process.getMove() != null ? process.getMove() : new Move();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/move");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/move");
 
         int i = 0;
         for (var detail : inner.getMoveDetail()) {
@@ -746,7 +746,7 @@ public class ProcessController {
 
         var inner = process.getFinding() != null ? process.getFinding() : new Finding();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/finding");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/finding");
 
         int i = 0;
         for (var detail : inner.getFindingDetails()) {
@@ -786,7 +786,7 @@ public class ProcessController {
             @RequestPayload ProcessGenericResult process) throws JsonProcessingException {
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "common/generic-result");
+                UriComponentsBuilder.fromUriString(host + "common/generic-result");
 
         var inner =
                 process != null && process.getGenericResult() != null
@@ -836,7 +836,7 @@ public class ProcessController {
                         : new CivilAppearanceMethod();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "civil/" + "appearance-method");
+                UriComponentsBuilder.fromUriString(host + "civil/" + "appearance-method");
 
         int i = 0;
         for (CivilAppearanceMethodDetailType detail : inner.getCivilAppearanceMethodDetail()) {
@@ -883,7 +883,7 @@ public class ProcessController {
 
         var inner = process.getOrder() != null ? process.getOrder() : new OrderType();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/order");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/order");
 
         int i = 0;
         for (var detail : inner.getOrderDetail()) {
@@ -931,7 +931,7 @@ public class ProcessController {
                         ? process.getCivilOrderResult()
                         : new CivilOrderType();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "civil/order");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "civil/order");
 
         int i = 0;
         for (var detail : inner.getCivilOrderDetail()) {
@@ -977,7 +977,7 @@ public class ProcessController {
         var inner =
                 process.getExhibitRequest() != null ? process.getExhibitRequest() : new Exhibit();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/exhibit");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/exhibit");
 
         int i = 0;
         for (var detail : inner.getExhibitDetail()) {
@@ -1019,7 +1019,7 @@ public class ProcessController {
         var inner =
                 process.getSpecialCourt() != null ? process.getSpecialCourt() : new SpecialCourt();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "criminal/specialcourt");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "criminal/specialcourt");
 
         HttpEntity<SpecialCourt> payload = new HttpEntity<>(inner, new HttpHeaders());
 
